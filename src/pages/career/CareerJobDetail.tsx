@@ -49,11 +49,15 @@ export function CareerJobDetail() {
           <p>Du bist als {job.title.split('(')[0].trim()} ein wichtiger Teil unseres Teams am Standort {job.standort} und sorgst gemeinsam mit deinen Kolleg*innen für ein unvergessliches Gästeerlebnis.</p>
           <h3>Was wir bieten</h3>
           <ul>
-            <li>Feste, planbare Arbeitszeiten – Dienstplan im Voraus</li>
-            <li>Mitarbeiterrabatte bei zahlreichen Partnern</li>
-            <li>Kostenfreie Nutzung aller FunZone Freizeitentertainments</li>
-            <li>Strukturierte Einarbeitung und Weiterentwicklungsmöglichkeiten</li>
-            <li>Flache Hierarchien und kurze Entscheidungswege</li>
+            <li>Mitarbeiter werben Mitarbeiter-Prämie</li>
+            <li>Mitarbeiterrabatte bei über 800 Anbietern wie Zalando, Adidas, Apple &amp; Co – da ist bestimmt auch für Dich etwas dabei!</li>
+            <li>Attraktive Rabatte bei der Nutzung aller FunZone Freizeitentertainments für Dich sowie Freunde &amp; Familie</li>
+            <li>Strukturierte Einarbeitung auf Konzernniveau</li>
+            <li>Die aktive Mitgestaltung an einem stabilen und zukunftsorientierten Unternehmen</li>
+            <li>Flache Hierarchien und kurze Entscheidungswege auf Augenhöhe</li>
+            <li>Viel Raum für eigenverantwortliches Arbeiten</li>
+            <li>Die Möglichkeit, Dich aktiv in unsere Prozesse einzubringen und gemeinsam neue Ideen zu entwickeln</li>
+            <li>Du arbeitest in einem der modernsten und angesagtesten Freizeitunternehmen</li>
           </ul>
           <h3>Das bringst du mit</h3>
           <ul>
@@ -69,6 +73,7 @@ export function CareerJobDetail() {
 
       {tab === 'bewerbung' && (
         <div className="cp-apply">
+          <p className="hint" style={{ fontWeight: 600, color: '#111' }}>⏱ Dauert in der Regel unter 10 Minuten</p>
           <h3>Meine Daten</h3>
           <p className="hint">Bitte geben Sie Ihre Kontaktdaten an</p>
 

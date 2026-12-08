@@ -49,6 +49,14 @@ export function CareerAbout() {
             </p>
             <div style={{ fontSize: 13.5, fontWeight: 600 }}>E-Mail: {config.contactEmail}</div>
             <div style={{ fontSize: 13.5, fontWeight: 600 }}>Telefon: {config.contactPhone}</div>
+            <a
+              href={`https://wa.me/${config.contactPhone.replace(/[^0-9]/g, '')}`}
+              target="_blank"
+              rel="noreferrer"
+              style={{ fontSize: 13.5, fontWeight: 600, display: 'inline-block', marginTop: 4 }}
+            >
+              WhatsApp: {config.contactPhone}
+            </a>
           </div>
         </div>
       </div>

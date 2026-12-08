@@ -26,8 +26,8 @@ export function EventPlannerPage() {
         </div>
       </div>
       <p className="stat-card-desc" style={{ maxWidth: 560 }}>
-        Die eigentliche Kalender-Anbindung ist Backend-Thema (Management-Tool). Physische Raumbuchung für
-        Vor-Ort-Interviews läuft separat über „Meeting-Räume".
+        Die eigentliche Kalender-Anbindung ist Backend-Thema (Management-Tool). Physische Vor-Ort-Interviews
+        werden direkt am jeweiligen Standort koordiniert, ohne separate Raumbuchung im Tool.
       </p>
     </div>
   )

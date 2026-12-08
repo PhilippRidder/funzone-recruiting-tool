@@ -1764,6 +1764,37 @@ button {
   flex-shrink: 0;
 }
 
+.cp-faq-item {
+  border-bottom: 1px solid #eee;
+}
+
+.cp-faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 18px 0;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #111;
+}
+
+.cp-faq-q .cp-arrow {
+  font-size: 20px;
+  color: #999;
+}
+
+.cp-faq-a {
+  margin: -6px 0 18px;
+  color: #666;
+  font-size: 13.5px;
+  max-width: 640px;
+}
+
 .cp-contact-card {
   background: #f7f7f8;
   border-radius: 8px;

@@ -588,6 +588,91 @@ menschlicher Prüfpflicht umgesetzt werden, nicht als Autopilot.
 `tsc --noEmit` sauber, live geprüft (Kandidat mit erfüllten Pflichtkriterien → „Passt
 gut", Kandidat mit fehlendem Führerschein → „Bitte prüfen", neue Verwaltungsseite).
 
+## Roadmap „Recruitee ablösen" — mit Status-Check gegen den Code (2026-12-08)
+Nutzer hat eine Stufen-Roadmap mitgebracht (4 Stufen, Q1–Q4), jeder Punkt vorab grob
+eingestuft als „im Demo" / „teils vorhanden" / „neu". Jeden Punkt gegen den tatsächlichen
+Code geprüft (nicht nur Gedächtnis) und wo nötig korrigiert — das ist jetzt der aktive
+Arbeitsplan, **wir fangen hier jetzt schrittweise an** (Status: 2026-12-08, vor Beginn der
+Umsetzung).
+
+### Stufe 1 · Recruitee ablösen (Q1–Q2)
+
+**Q1:**
+- **Kanban** (Bewerber als Karten in Spalten, Ziehen ändert Status) — **teils vorhanden,
+  nicht „im Demo"**: Karten/Spalten existieren, aber kein Drag & Drop im Code (keine
+  `draggable`/`onDrop`-Handler). Phase wechselt aktuell nur über „Fortfahren" im
+  Kandidat*innen-Pop-up.
+- **Vorlagen** (Eingang/Einladung/Absage/Zusage) — ✅ im Demo, bestätigt (alle 4 + 2
+  weitere in `EmailTemplatesPage`).
+- **Mobile-Bewerbung** (2 Minuten, wenige Pflichtfelder) — ✅ im Demo, bestätigt.
+- **Terminbuchung** (Bewerber bucht selbst Di/Do-Slot, Teams-Link automatisch) —
+  **schwächer als „teils vorhanden"**: im öffentlichen Bewerbungsformular gibt es keine
+  Slot-Auswahl. Nur intern legen Recruiter*innen Termine an (Ereignis-Planer), und selbst
+  dort ist Teams/Outlook nur als Status „Vorgesehen" markiert, nicht funktional.
+- **Source-Tracking** — ✅ im Demo, bestätigt.
+- **DSGVO-Automatik** (Löschfristen laufen von selbst) — **eher „angedeutet" als „im
+  Demo"**: Fristen sind feste Werte in `systemConfig.ts`, aber kein echter
+  Lösch-Mechanismus läuft.
+- **Absagegründe** (12 Gründe, Pflicht bei jeder Absage) — **teils vorhanden**: die 12
+  Gründe existieren als Liste, aber der „Absagen"-Button im Kandidat*innen-Profil hat
+  aktuell keinen Klick-Handler — keine erzwungene Grund-Auswahl.
+
+**Q2:**
+- **Duplikaterkennung** — ✅ korrekt „neu", nicht vorhanden.
+- **Team-Bewertung** (erst eigene Bewertung, dann andere sichtbar) — **teils vorhanden,
+  nicht „im Demo"**: Bewertungsliste zeigt aktuell allen sofort alle Bewertungen, keine
+  Blind-Logik bis zur eigenen Abgabe.
+- **Interviewleitfaden** (feste Fragen je Rolle aus Rollenpass) — **besser als „neu"**:
+  „Gesprächsvorlagen" (Verwaltung → Bewertungsformulare & Gesprächsvorlagen) sind genau
+  das — fertige Frageleitfäden für Interviews, nur ohne formales „Rollenpass"-Konzept
+  dahinter. Einstufung: teils vorhanden.
+- **Talentpool** (vormerken, mit Einwilligung) — ✅ im Demo, aber ohne
+  Einwilligungs-Tracking.
+- **Time-to-Hire je Standort** — **teils vorhanden, nicht „im Demo"**: in `Reports.tsx`
+  nur eine globale Kennzahl, keine Aufschlüsselung nach Standort.
+- **Onboarding-Übergabe** (Mitarbeiter-Datensatz bei „eingestellt") — ✅ korrekt „neu".
+
+### Stufe 2 · Schneller entscheiden, weniger Absprünge (Q2–Q3)
+- **KI-Screening** — ✅ teils vorhanden, bestätigt (`lib/screening.ts`, Mock-Logik auf
+  bestehenden Feldern, kein echtes PDF-Parsing — siehe Abschnitt oben).
+- **Auswahlfragen mit verzögerter Auto-Absage** (gesammelt freigeben, Versand
+  zeitversetzt) — **schwächer als „teils vorhanden"**: es gibt den
+  Absagegrund→Auto-Mail-Flag, aber keine Freigabe-Warteschlange mit Zeitversatz — so eine
+  Seite existiert nicht (anders als z. B. im CRM „Freigaben").
+- **Top-Bewerber-Benachrichtigung** (Push an Standortleitung) — ✅ korrekt „neu".
+- **Ghosting-Prävention** (Eingangsbestätigung, Erinnerungen 24 h/2 h, Warnung bei langer
+  Wartezeit) — **teils vorhanden, aber gröber**: Eingangsbestätigung + 1-Tag-vorher-
+  Erinnerung + 14-Tage-Inaktivitätsregel existieren, aber keine 24h/2h-Staffelung.
+- **WhatsApp** (über Superchat, mit Einwilligung) — **schwächer als „teils vorhanden"**:
+  der Kandidat*innen-Reiter „WhatsApp" ist ein leerer Platzhalter; einzig ein
+  wa.me-Kontaktlink auf der öffentlichen Karriereseite existiert (anderer Kontext, keine
+  Kandidat*innen-Kommunikation).
+- **Verfügbarkeitsabfrage** (Tage, ab wann, Stunden) — ✅ größtenteils im Demo
+  (Tage/ab-wann vorhanden, Wochenstunden nur als Beispiel-Zusatzfeld).
+- **Bewerber-Feedback** (Q3, 3 Fragen nach Abschluss) — ✅ korrekt „neu".
+
+### Stufe 3 · Mehr passende Bewerbungen (Q3–Q4)
+Alle Punkte als „neu" bestätigt, nichts davon vorhanden: Abbruchpunkte im Formular,
+Herkunft/Umkreis aus PLZ, KI-Empfehlungen SEO/Struktur, KI-Anzeigengenerator, Heatmap
+(Q4), freiwillige Video-Bewerbung (Q4).
+- **Empfehlungsprogramm** (Prämie nach Probezeit) — ✅ im Demo, bestätigt — Prämienhöhe
+  (250 €) und „Auszahlung nach Ablauf der Probezeit" sind bereits als Felder hinterlegt
+  (`ReferralProgramPage`).
+
+### Stufe 4 · Steuern mit Zahlen (Q3–Q4)
+Alle 4 Punkte als „neu" bestätigt, nichts davon vorhanden: Kosten pro Einstellung,
+GF-Report, Probezeit-Abgleich, Bedarfsprognose. Reports.tsx hat nur grobe
+Gesamt-Kennzahlen/Diagramme, keine dieser spezifischen Auswertungen.
+
+### Vorher zu klären (vom Nutzer mitgebracht, noch offen)
+- Entscheidungen: wie weit die Auto-Absage automatisch gehen darf, wie viel Tracking auf
+  der Karriereseite erlaubt ist, wie die Empfehlungsprämie genau läuft.
+- Rechtliche Prüfpunkte: EU AI Act (KI-Screening, s. o. bereits dokumentiert), Art. 22
+  DSGVO und AGG bei Auto-Absage.
+- Datenschutz: Heatmap/Cookies (TDDDG), WhatsApp nur mit Einwilligung.
+
 ## Nächster Schritt
-Nutzer geht Settings-Tabelle + offene Punkte durch → daraus finales Datenmodell + Seiten
-→ `Recruiting-Nachbau-Prompt.md` (analog CRM) → Bau.
+Roadmap oben ist der aktive Fahrplan — Umsetzung startet jetzt schrittweise, vermutlich
+mit Stufe 1/Q1-Punkten zuerst (Kanban-Drag&Drop, Absage-Pflichtfluss als nächste
+naheliegende Lücken). `Recruiting-Nachbau-Prompt.md` bleibt zurückgestellt, bis die
+Roadmap-Punkte durch sind.
